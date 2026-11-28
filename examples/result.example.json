@@ -1,0 +1,46 @@
+{
+  "note": "示例数据，仅说明 result.json 的字段结构；不是正式案例的结果，也不代表任何评测结论。",
+  "case_id": "example-case-0001",
+  "status": "partial",
+  "deck": "/app/output/slides.pptx",
+  "evidence_map": "/app/output/slides.evidence.json",
+  "verify_report": "/app/work/verify.json",
+  "render": {
+    "available": true,
+    "converted": true,
+    "pdf": "/app/work/render/slides.pdf",
+    "pngs": 8
+  },
+  "issues": [
+    {
+      "slide": 5,
+      "level": "warn",
+      "code": "number_unverified",
+      "detail": "numbers on slide not found in source text: 87.5"
+    }
+  ],
+  "slides": [
+    {
+      "index": 2,
+      "title": "要解决的问题被计算成本卡住",
+      "claim": "现有方法在长序列上代价随长度平方增长。",
+      "evidence": [
+        { "page": 1, "section": "abstract", "quote": "示例引文：现有方法代价随长度平方增长。" }
+      ]
+    }
+  ],
+  "sources": {
+    "pdf": "/input/paper.pdf",
+    "note": "所有主张均标注原文页码；未复制原文图表像素，页面中给出图/表编号供复核。"
+  },
+  "uncertainty": [
+    "示例：图 3 为扫描图像，坐标轴单位未能确认，页面未引用其数值。"
+  ],
+  "changes": [
+    "由 plan.json 驱动生成，页面文字可逐页编辑",
+    "讲稿与页面文字分离，讲稿含过渡与被追问时的补充证据"
+  ],
+  "output_contract_keys": ["case_id", "status", "deck", "evidence_map", "slides", "uncertainty"],
+  "output_contract_missing": [],
+  "output_contract_note": "契约字段见 output_contract_keys；本文件优先保证 deck/evidence_map/status/case_id 等可核验字段。"
+}
