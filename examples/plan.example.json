@@ -1,0 +1,66 @@
+{
+  "schema": "paper2slides/plan/v1",
+  "language": "zh",
+  "note": "示例数据，仅说明 plan.json 的结构与改写口径；不是任何正式案例的答案。",
+  "source": {
+    "pdf": "examples/sample-paper.pdf",
+    "pages": 6,
+    "backend": "pdftotext"
+  },
+  "sections": [
+    { "key": "abstract", "page": 1, "heading": "Abstract", "start": 0, "end": 8 },
+    { "key": "method", "page": 2, "heading": "2 Method", "start": 9, "end": 20 },
+    { "key": "conclusion", "page": 6, "heading": "5 Conclusion", "start": 21, "end": 24 }
+  ],
+  "figures": [
+    {
+      "label": "Figure 1",
+      "kind": "figure",
+      "number": "1",
+      "caption": "示例图注：结构示意。",
+      "page": 3,
+      "section": "method"
+    }
+  ],
+  "number_claims": [
+    { "page": 4, "text": "示例数值句：在示例数据集上达到 87.5% 。" }
+  ],
+  "slides": [
+    {
+      "index": 1,
+      "kind": "title",
+      "title": "示例论文标题",
+      "claim": "第一作者 等",
+      "bullets": [],
+      "evidence": [{ "page": 1, "section": "title", "quote": "示例论文标题" }],
+      "notes": "开场说明这是转述式汇报，所有数据来自原文。"
+    },
+    {
+      "index": 2,
+      "kind": "content",
+      "title": "要解决的问题被计算成本卡住",
+      "claim": "现有方法在长序列上代价随长度平方增长。",
+      "bullets": ["逐位置循环限制了并行", "长程依赖仍是瓶颈"],
+      "evidence": [
+        { "page": 1, "section": "abstract", "quote": "示例引文：现有方法代价随长度平方增长。" }
+      ],
+      "notes": "先立问题再给做法；被追问时回到第 1 页摘要。"
+    },
+    {
+      "index": 3,
+      "kind": "figure",
+      "title": "Figure 1 · 结构示意",
+      "claim": "示例引文：整体结构由编码器与解码器堆叠而成。",
+      "bullets": [],
+      "evidence": [
+        { "page": 3, "section": "method", "quote": "示例图注：结构示意。", "figure": "Figure 1" }
+      ],
+      "notes": "先读图注，再说明它支撑哪一句正文主张。"
+    }
+  ],
+  "hints": {
+    "max_slides": 10,
+    "draft": false,
+    "note": "示例：正式案例请替换为原文真实内容与真实页码。"
+  }
+}
